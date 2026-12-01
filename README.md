@@ -67,11 +67,6 @@ Implementação do [TabNews](https://www.tabnews.com.br/) feita durante o curso.
 ### 📊 Estatísticas
 
 <p align="center">
-  <img height="165" src="https://github-readme-stats.vercel.app/api?username=willtechsolutions&show_icons=true&theme=tokyonight&hide_border=true&locale=pt-br" />
-  <img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=willtechsolutions&layout=compact&theme=tokyonight&hide_border=true&locale=pt-br" />
-</p>
-
-<p align="center">
   <img src="https://streak-stats.demolab.com?user=willtechsolutions&theme=tokyonight&hide_border=true&locale=pt_BR" />
 </p>
 
