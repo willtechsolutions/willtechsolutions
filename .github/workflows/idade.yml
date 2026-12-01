@@ -1,0 +1,37 @@
+name: Atualizar idade no README
+
+# Roda todo dia às 03:00 (horário de Brasília) e também pode ser rodado manualmente
+on:
+  schedule:
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  atualizar-idade:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Calcular idade e atualizar o README
+        env:
+          TZ: America/Sao_Paulo
+          NASCIMENTO: "19971022"
+        run: |
+          HOJE=$(date +%Y%m%d)
+          IDADE=$(( (HOJE - NASCIMENTO) / 10000 ))
+          echo "Idade calculada: $IDADE"
+          sed -i -E "s#<!--idade-->[0-9]+<!--/idade-->#<!--idade-->$IDADE<!--/idade-->#" README.md
+
+      - name: Salvar se mudou
+        run: |
+          if git diff --quiet; then
+            echo "Idade já está atualizada."
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -am "Atualiza idade no README"
+            git push
+          fi
